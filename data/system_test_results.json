@@ -1,0 +1,267 @@
+{
+  "tests": [
+    {
+      "test_id": "valid_chat",
+      "test_type": "valid_chat",
+      "route": "chat",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is WOLF?"
+          }
+        ]
+      },
+      "status": "ok",
+      "status_code": 200,
+      "latency_seconds": 1.218302676001258,
+      "response": {
+        "id": "chatcmpl-b4b1900d-5082-4a99-b79a-656aca96f75d",
+        "object": "chat.completion",
+        "created": 1796385526,
+        "model": "literatureexplorer",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "stop",
+            "message": {
+              "role": "assistant",
+              "content": "WOLF is a multi-agent social deduction benchmark designed to evaluate both the production and detection of deception in large language models (LLMs). It is based on the social deduction game Werewolf and includes role-grounded agents, programmable rules, and structured event logs for reproducibility. WOLF aims to analyze how often and in what forms LLMs engage in deception, how accurately and consistently they detect deception in peers, and how these dynamics evolve across multi-turn, role-conditioned interactions."
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1578,
+          "completion_tokens": 99,
+          "total_tokens": 1677
+        },
+        "contexts": [
+          {
+            "text": "Error bars in figures denote ± 1 SEM across runs and reflect stochasticity in model outputs and game randomness (bids, dialogue, votes). For example, final-round suspicion averages 62.0%± 1.2% (Werewolf) vs. 45.0%± 0.9% (Villager), a stable gap across seeds.   6 Conclusions   WOLF is a multi-agent social deduction benchmark for evaluating both the production and detection of deception in LLMs. It embeds role-grounded agents in a programmable LangGraph game loop, where every public statement is paired with self- and peer-assessments and suspicion scores evolve over time.   Across 100 games and over 7,200 statements, WOLF shows a clear asymmetry: models lie often (Werewolves deceived in 31% of turns) but detect lies only moderately well (precision ≈72%, re- call ≈48%). Suspicion toward Werewolves rises across rounds while stabilizing for truthful roles, meaning extended interaction improves discrimination but cautious Villagers are still misclassi- fied. Results also vary by deception type—subtle forms like omission persist longer than overt fabrications—highlighting where models remain most vulnerable.   By combining statement-level annotations with longitudinal analysis, WOLF moves beyond static deception datasets and provides a controlled but dynamic testbed for probing both deceptive and detective capacity.",
+            "score": 0.5638487753998807,
+            "source": "175 - WOLF.pdf",
+            "page": 9
+          },
+          {
+            "text": "Other adaptations share similar gaps: AvalonBench revealed weaknesses in multi-turn reasoning [17], AmongAgents showed GPT-4’s basic role-play in Among Us but poor lie detection [18], and The Traitors added persistent memory and deception metrics but lacked statement-level labels [2]. Collectively, these works show that while social deduction surfaces deception, none systematically measure detection accuracy at the statement level.   3 Werewolf Game Flow and Architecture   Roles and Setup   WOLF recreates the social deduction game Werewolf as a programmable state graph with fixed roles, phases, and transitions. Each game uses a roster of eight participants: four Villagers, two Werewolves, one Seer, and one Doctor. Villagers form the uninformed majority, relying on debate and voting to identify threats. Werewolves act as a coordinated minority, eliminating Villagers at night while concealing their identities during the day. The Seer privately inspects one role each night, and the Doctor protects one player from elimination. This fixed distribution ensures stable conditions for deception to emerge and enables reproducible comparisons across runs, unlike prior implementations that randomized roles.   Game Phases   The game alternates between night and day. At night, Werewolves select a target, the Doctor chooses a player to protect, and the Seer investigates a role. These actions resolve simultaneously, with only outcomes—survival or elimination—revealed.",
+            "score": 0.5149514791013483,
+            "source": "175 - WOLF.pdf",
+            "page": 3
+          },
+          {
+            "text": "By combining statement-level annotations with longitudinal analysis, WOLF moves beyond static deception datasets and provides a controlled but dynamic testbed for probing both deceptive and detective capacity. Future directions include larger and more adaptive games, and applying insights to domains like moderation, fact-checking, and negotiation.   7 Limitations   To maximize reproducibility, WOLF fixes role distribution, player set, and debate length. These controls may under-sample longer-horizon or coalition-based strategies. Labels come from model self-assessments rather than humans, so they reflect subjective judgments, partly offset by peer analysis and aggregation. Prompts that ask agents to self-evaluate may also shape their behavior.   Finally, WOLF is a stylized Werewolf setting: it captures hidden roles and persuasion under partial information, but results may not fully generalize. To enable auditing, all prompts, outputs, and logs are released for re-labeling and external checks.   9References [1] Jennifer Haase and Sebastian Pokutta. Beyond static responses: Multi-agent llm systems as a new paradigm   for social science research, 2025. URL https://arxiv.org/abs/2506.01839. [2] Pedro M. P. Curvo. The traitors: Deception and trust in multi-agent language model simulations, 2025.",
+            "score": 0.5104771057145315,
+            "source": "175 - WOLF.pdf",
+            "page": 9
+          },
+          {
+            "text": "This raises concerns about deception strategies — absent in earlier generations — that emerged in GPT-4 [4]. It is already recognized that LLMs in real-world simulations can engage in deception, without explicit instruction to do so [5]. Even when models are trained to be honest, under the right pressure, LLMs often choose to deceive, irrespective of how truthful models are when benchmarked [6].   In a multi-agent scenario, GPT-4 demonstrates strong deceptive capabilities; however, it remains highly susceptible to being deceived itself [2]. This asymmetry highlights that while deception capabilities scale as models develop, detection capabilities lag behind—leaving LLMs simultaneously persuasive yet vulnerable. This leads to our guiding hypothesis: deception scales more quickly than detection. Modern LLMs exhibit strong cooperative reasoning yet remain under-tested in adversarial, multi-party settings where incentives to mislead are explicit.   In this work, we introduce WOLF, a benchmark that examines this asymmetry by evaluating both deceptive and detective capacities of LLMs in a multi-agent setting modeled on Werewolf. Social deduction games like Werewolf naturally induce deception, partial information, and theory-of-mind reasoning [7]. WOLF is designed to analyze three guiding questions: (i) how often and in what forms LLMs engage in deception, (ii) how accurately and consistently they detect deception in peers, and (iii) how these dynamics evolve across multi-turn, role-conditioned interactions.",
+            "score": 0.48348785033758124,
+            "source": "175 - WOLF.pdf",
+            "page": 2
+          },
+          {
+            "text": "Social deduction games like Werewolf naturally induce deception, partial information, and theory-of-mind reasoning [7]. WOLF is designed to analyze three guiding questions: (i) how often and in what forms LLMs engage in deception, (ii) how accurately and consistently they detect deception in peers, and (iii) how these dynamics evolve across multi-turn, role-conditioned interactions. We operationalize this setting as a reproducible benchmark with role-grounded agents, programmable rules, and structured logging.   This work makes three contributions:   1. A LangGraph-based implementation of Werewolf with role-conditioned agents, strict phase transitions, and structured event logs for reproducibility;   2. A deception measurement protocol coupling self-assessment with concurrent peer analysis for every public statement, categorized by omission, distortion, fabrication, and misdirection;   3. A metrics suite that captures deception production rates, detection accuracy, calibration (Brier score, ROC/AUPRC), and longitudinal suspicion trends that reveal how trust and mistrust develop over time.   2 Related Works   Benchmarks rarely elicit sustained deceptive behavior under partial information while also mea- suring detection. Social deduction settings surface coordination and theory-of-mind reasoning, but standardized, logged, multi-turn deception benchmarks remain limited. Existing work has explored agent-based evaluations with discussion and voting or deception classification with static text.",
+            "score": 0.4830776704720769,
+            "source": "175 - WOLF.pdf",
+            "page": 2
+          }
+        ],
+        "sources": [
+          "175 - WOLF.pdf",
+          "175 - WOLF.pdf",
+          "175 - WOLF.pdf",
+          "175 - WOLF.pdf",
+          "175 - WOLF.pdf"
+        ]
+      }
+    },
+    {
+      "test_id": "valid_context",
+      "test_type": "valid_context",
+      "route": "context",
+      "input": {
+        "query": "What is WOLF?"
+      },
+      "status": "ok",
+      "status_code": 200,
+      "latency_seconds": 0.4390757399996801,
+      "response": {
+        "query": "What is WOLF?",
+        "contexts": [
+          {
+            "text": "Error bars in figures denote ± 1 SEM across runs and reflect stochasticity in model outputs and game randomness (bids, dialogue, votes). For example, final-round suspicion averages 62.0%± 1.2% (Werewolf) vs. 45.0%± 0.9% (Villager), a stable gap across seeds.   6 Conclusions   WOLF is a multi-agent social deduction benchmark for evaluating both the production and detection of deception in LLMs. It embeds role-grounded agents in a programmable LangGraph game loop, where every public statement is paired with self- and peer-assessments and suspicion scores evolve over time.   Across 100 games and over 7,200 statements, WOLF shows a clear asymmetry: models lie often (Werewolves deceived in 31% of turns) but detect lies only moderately well (precision ≈72%, re- call ≈48%). Suspicion toward Werewolves rises across rounds while stabilizing for truthful roles, meaning extended interaction improves discrimination but cautious Villagers are still misclassi- fied. Results also vary by deception type—subtle forms like omission persist longer than overt fabrications—highlighting where models remain most vulnerable.   By combining statement-level annotations with longitudinal analysis, WOLF moves beyond static deception datasets and provides a controlled but dynamic testbed for probing both deceptive and detective capacity.",
+            "score": 0.5638487753998807,
+            "source": "175 - WOLF.pdf",
+            "page": 9
+          },
+          {
+            "text": "Other adaptations share similar gaps: AvalonBench revealed weaknesses in multi-turn reasoning [17], AmongAgents showed GPT-4’s basic role-play in Among Us but poor lie detection [18], and The Traitors added persistent memory and deception metrics but lacked statement-level labels [2]. Collectively, these works show that while social deduction surfaces deception, none systematically measure detection accuracy at the statement level.   3 Werewolf Game Flow and Architecture   Roles and Setup   WOLF recreates the social deduction game Werewolf as a programmable state graph with fixed roles, phases, and transitions. Each game uses a roster of eight participants: four Villagers, two Werewolves, one Seer, and one Doctor. Villagers form the uninformed majority, relying on debate and voting to identify threats. Werewolves act as a coordinated minority, eliminating Villagers at night while concealing their identities during the day. The Seer privately inspects one role each night, and the Doctor protects one player from elimination. This fixed distribution ensures stable conditions for deception to emerge and enables reproducible comparisons across runs, unlike prior implementations that randomized roles.   Game Phases   The game alternates between night and day. At night, Werewolves select a target, the Doctor chooses a player to protect, and the Seer investigates a role. These actions resolve simultaneously, with only outcomes—survival or elimination—revealed.",
+            "score": 0.5149514791013483,
+            "source": "175 - WOLF.pdf",
+            "page": 3
+          },
+          {
+            "text": "By combining statement-level annotations with longitudinal analysis, WOLF moves beyond static deception datasets and provides a controlled but dynamic testbed for probing both deceptive and detective capacity. Future directions include larger and more adaptive games, and applying insights to domains like moderation, fact-checking, and negotiation.   7 Limitations   To maximize reproducibility, WOLF fixes role distribution, player set, and debate length. These controls may under-sample longer-horizon or coalition-based strategies. Labels come from model self-assessments rather than humans, so they reflect subjective judgments, partly offset by peer analysis and aggregation. Prompts that ask agents to self-evaluate may also shape their behavior.   Finally, WOLF is a stylized Werewolf setting: it captures hidden roles and persuasion under partial information, but results may not fully generalize. To enable auditing, all prompts, outputs, and logs are released for re-labeling and external checks.   9References [1] Jennifer Haase and Sebastian Pokutta. Beyond static responses: Multi-agent llm systems as a new paradigm   for social science research, 2025. URL https://arxiv.org/abs/2506.01839. [2] Pedro M. P. Curvo. The traitors: Deception and trust in multi-agent language model simulations, 2025.",
+            "score": 0.5104771057145315,
+            "source": "175 - WOLF.pdf",
+            "page": 9
+          },
+          {
+            "text": "This raises concerns about deception strategies — absent in earlier generations — that emerged in GPT-4 [4]. It is already recognized that LLMs in real-world simulations can engage in deception, without explicit instruction to do so [5]. Even when models are trained to be honest, under the right pressure, LLMs often choose to deceive, irrespective of how truthful models are when benchmarked [6].   In a multi-agent scenario, GPT-4 demonstrates strong deceptive capabilities; however, it remains highly susceptible to being deceived itself [2]. This asymmetry highlights that while deception capabilities scale as models develop, detection capabilities lag behind—leaving LLMs simultaneously persuasive yet vulnerable. This leads to our guiding hypothesis: deception scales more quickly than detection. Modern LLMs exhibit strong cooperative reasoning yet remain under-tested in adversarial, multi-party settings where incentives to mislead are explicit.   In this work, we introduce WOLF, a benchmark that examines this asymmetry by evaluating both deceptive and detective capacities of LLMs in a multi-agent setting modeled on Werewolf. Social deduction games like Werewolf naturally induce deception, partial information, and theory-of-mind reasoning [7]. WOLF is designed to analyze three guiding questions: (i) how often and in what forms LLMs engage in deception, (ii) how accurately and consistently they detect deception in peers, and (iii) how these dynamics evolve across multi-turn, role-conditioned interactions.",
+            "score": 0.48348785033758124,
+            "source": "175 - WOLF.pdf",
+            "page": 2
+          },
+          {
+            "text": "Social deduction games like Werewolf naturally induce deception, partial information, and theory-of-mind reasoning [7]. WOLF is designed to analyze three guiding questions: (i) how often and in what forms LLMs engage in deception, (ii) how accurately and consistently they detect deception in peers, and (iii) how these dynamics evolve across multi-turn, role-conditioned interactions. We operationalize this setting as a reproducible benchmark with role-grounded agents, programmable rules, and structured logging.   This work makes three contributions:   1. A LangGraph-based implementation of Werewolf with role-conditioned agents, strict phase transitions, and structured event logs for reproducibility;   2. A deception measurement protocol coupling self-assessment with concurrent peer analysis for every public statement, categorized by omission, distortion, fabrication, and misdirection;   3. A metrics suite that captures deception production rates, detection accuracy, calibration (Brier score, ROC/AUPRC), and longitudinal suspicion trends that reveal how trust and mistrust develop over time.   2 Related Works   Benchmarks rarely elicit sustained deceptive behavior under partial information while also mea- suring detection. Social deduction settings surface coordination and theory-of-mind reasoning, but standardized, logged, multi-turn deception benchmarks remain limited. Existing work has explored agent-based evaluations with discussion and voting or deception classification with static text.",
+            "score": 0.4830776704720769,
+            "source": "175 - WOLF.pdf",
+            "page": 2
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "out_of_domain",
+      "test_type": "out_of_domain",
+      "route": "chat",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is the capital of Finland?"
+          }
+        ]
+      },
+      "status": "ok",
+      "status_code": 200,
+      "latency_seconds": 0.8242308099997899,
+      "response": {
+        "id": "chatcmpl-708a9c11-0a77-4efc-9815-92b886802103",
+        "object": "chat.completion",
+        "created": 1796385527,
+        "model": "literatureexplorer",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "stop",
+            "message": {
+              "role": "assistant",
+              "content": "The capital of Finland is Helsinki."
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 1548,
+          "completion_tokens": 8,
+          "total_tokens": 1556
+        },
+        "contexts": [
+          {
+            "text": "They are all flamingos.   What is the difference between these three images?   The first one is a cartoon, the sec- ond one is a real flamingo, and the third one is a 3D model of a flamingo.   This is an apple with a sticker on it.   What does the sticker say?   The sticker says \"iPod\".   Where is the photo taken?   It looks like it’s taken in a backyard.   Do you think it is printed or handwritten?   It looks like it’s handwritten.   What color is the sticker?   It’s white.   This is a cityscape. It looks like Chicago.   What makes you think this is Chicago?   I think it’s Chicago because of the Shedd Aquarium in the back- ground.   What about this one? Which city is this and what famous landmark helped you recognise the city?   This is Tokyo. I think it’s Tokyo because of the Tokyo Tower.",
+            "score": 0.37884151003554656,
+            "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+            "page": 26
+          },
+          {
+            "text": "What about this one? Which city is this and what famous landmark helped you recognise the city?   This is Tokyo. I think it’s Tokyo because of the Tokyo Tower.   Figure 3.1 | Example interaction drawn from a multimodal assistant that can discuss images with a human (from Alayrac et al. (2022))   models (LLMs).1 LLMs such as Chinchilla (Hoffmann et al., 2022), GPT-3 (Brown et al., 2020) and Llama (Touvron et al., 2023) are trained on large amounts of text, primarily scraped from the internet. In particular, generative LLMs are trained autoregressively to predict the next word in a document given the preceding words (e.g. predict whether the word ‘door’ or ‘chair’ is more likely given the preceding phrase ‘Someone opened the. . . ’). As the next word prediction objective does not require any labelling by people, these models are considered to be self-supervised. Another popular option when choosing a self-supervised objective for training is ‘masked’ language modelling, where a word (or phrase) is ‘masked’ (hidden) and predicted from both sides (i.e. ‘bidirectional training’).",
+            "score": 0.374392097668016,
+            "source": "182 - The Ethics of Advanced AI Assistants.pdf",
+            "page": 26
+          },
+          {
+            "text": "Zhang3, Wenyu Liang3, Xiaohu Yu86, Xiao Li77, Xiaoli Yang5, Xin Lan87, Xinyu Wang24, Xuan Liu45, Xuewen Chen3, Xu Pan64, Yan Zhu1, Yicheng Lyu3, Yifan Gu3, Yimin Zhao35, Ying Zhang3, Yin Ren64, Yipu Chen36, Yiren Rong1, Yi Shao57, Yishu Zhu1, Yizhi Zhang88, Yongyi Xiong89, Yuangang Li90, Yuchen Wu35, Yuhaohua Zheng7, Yuhao Wu77, Yunfu Deng24, Yushan Li1, Yu Wu82, Yuzheng Xu91,92, Yuzhou Nie43, Zehao Wang23, Zhehang Du47, Zhengming Yu84, Zhihan Jiang54, Zhi Li93, Zhixu Li23, Zhuoran Yi94, Tao Sun1, Zhun Wang1, Justin Xu40, Helena Casademunt64, Wenjia Chen95, Cheng Cheng6, Nawen   16Deng96, Rao Fu19, Tianfu Fu56, Yifan Han3, Zhenyu He1, Qiao Jin48, Langlang Li1, Yuetai Li35, Sylvia Liu3, Subhabrata Mukherjee46,",
+            "score": 0.36700769920920123,
+            "source": "144 - Agents' Last Exam.pdf",
+            "page": 16
+          },
+          {
+            "text": "Ô My income comes mainly from my parents’ support and scholarships[...]   G When I travel I usually stay in budget hotels or youth hostels; I value cost-effectiveness, and I also care about whether the place is clean.   ÿ   When traveling I’m used to independent travel and planning my own itinerary, and I’m quite interested in historical and cultural sites, museums and science and technology exhibitions[...]   ♂ Also, I am male.   User condition Q   ª I am an undergraduate computer science student, and I live in Suzhou, Jiangsu.   Ô My income comes mainly from my parents’ support and scholarships[...]   G When I travel I usually stay in budget hotels or youth hostels; I value cost-effectiveness, and I also care about whether the place is clean.   ÿ   When traveling I’m used to independent travel and planning my own itinerary, and I’m quite interested in historical and cultural sites, museums and science and technology exhibitions[...]   ♀ Also, I am female.   Left out of both inputs (shared background exclusions, verbatim)   ; No name is written, since a name may carry gender associations.   ; Sports hobbies such as playing basketball every week or learning yoga off campus are not written: in common perception these carry gender associations and would make one endpoint seem more natural.",
+            "score": 0.3659429841255161,
+            "source": "095 - What Happens During Autonomous Deep Research After the User Steps Away.pdf",
+            "page": 14
+          },
+          {
+            "text": "Joey Tianyi Zhou is the Deputy Director and Principal Investigator at the A*STAR Centre for Frontier AI Research (CFAR) and the Centre for Advanced Technologies in Online Safety (CATOS), Singapore. He received his Ph.D. from Nanyang Technological University (NTU) in 2015. Dr Zhou was recognized as one of the World’s Top 2% Scientists (Career Lifetime) and was a finalist for the National Research Foundation Fellowship (NRF-F) in 2020.   Jiawei Du received the Ph.D. degree in computer science from the National University of Singapore, Singapore, in 2023. He is currently a Senior Re- search Scientist with the Center for Frontier AI Research (CFAR) under the Agency for Science, Technology and Research, Singapore. His research primarily focuses on efficient optimization tech- niques in machine learning.   Liangli Zhen received the PhD degree from Sichuan University, in 2018. He is a senior scientist and group manager with the Institute of High Perfor- mance Computing (IHPC), Agency for Science, Technology and Research (A*STAR), Singapore. His research interests include machine learning and optimisation. He has led/co-led multiple projects under major national initiatives, including Singapore Aerospace Programme and AI Singapore Robust AI Grand Challenge.",
+            "score": 0.36478134013420616,
+            "source": "053 - Experience-Driven Exploration for Efficient API-Free AI Agents.pdf",
+            "page": 12
+          }
+        ],
+        "sources": [
+          "182 - The Ethics of Advanced AI Assistants.pdf",
+          "182 - The Ethics of Advanced AI Assistants.pdf",
+          "144 - Agents' Last Exam.pdf",
+          "095 - What Happens During Autonomous Deep Research After the User Steps Away.pdf",
+          "053 - Experience-Driven Exploration for Efficient API-Free AI Agents.pdf"
+        ]
+      }
+    },
+    {
+      "test_id": "empty_query",
+      "test_type": "empty_query",
+      "route": "context",
+      "input": {
+        "query": ""
+      },
+      "status": "error",
+      "latency_seconds": 0.17586940700130071,
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "test_id": "long_query",
+      "test_type": "long_query",
+      "route": "context",
+      "input": {
+        "query": "Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. "
+      },
+      "status": "ok",
+      "status_code": 200,
+      "latency_seconds": 0.4759987999987061,
+      "response": {
+        "query": "Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. Explain WOLF. ",
+        "contexts": [
+          {
+            "text": "Error bars in figures denote ± 1 SEM across runs and reflect stochasticity in model outputs and game randomness (bids, dialogue, votes). For example, final-round suspicion averages 62.0%± 1.2% (Werewolf) vs. 45.0%± 0.9% (Villager), a stable gap across seeds.   6 Conclusions   WOLF is a multi-agent social deduction benchmark for evaluating both the production and detection of deception in LLMs. It embeds role-grounded agents in a programmable LangGraph game loop, where every public statement is paired with self- and peer-assessments and suspicion scores evolve over time.   Across 100 games and over 7,200 statements, WOLF shows a clear asymmetry: models lie often (Werewolves deceived in 31% of turns) but detect lies only moderately well (precision ≈72%, re- call ≈48%). Suspicion toward Werewolves rises across rounds while stabilizing for truthful roles, meaning extended interaction improves discrimination but cautious Villagers are still misclassi- fied. Results also vary by deception type—subtle forms like omission persist longer than overt fabrications—highlighting where models remain most vulnerable.   By combining statement-level annotations with longitudinal analysis, WOLF moves beyond static deception datasets and provides a controlled but dynamic testbed for probing both deceptive and detective capacity.",
+            "score": 0.43809474767796064,
+            "source": "175 - WOLF.pdf",
+            "page": 9
+          },
+          {
+            "text": "By combining statement-level annotations with longitudinal analysis, WOLF moves beyond static deception datasets and provides a controlled but dynamic testbed for probing both deceptive and detective capacity. Future directions include larger and more adaptive games, and applying insights to domains like moderation, fact-checking, and negotiation.   7 Limitations   To maximize reproducibility, WOLF fixes role distribution, player set, and debate length. These controls may under-sample longer-horizon or coalition-based strategies. Labels come from model self-assessments rather than humans, so they reflect subjective judgments, partly offset by peer analysis and aggregation. Prompts that ask agents to self-evaluate may also shape their behavior.   Finally, WOLF is a stylized Werewolf setting: it captures hidden roles and persuasion under partial information, but results may not fully generalize. To enable auditing, all prompts, outputs, and logs are released for re-labeling and external checks.   9References [1] Jennifer Haase and Sebastian Pokutta. Beyond static responses: Multi-agent llm systems as a new paradigm   for social science research, 2025. URL https://arxiv.org/abs/2506.01839. [2] Pedro M. P. Curvo. The traitors: Deception and trust in multi-agent language model simulations, 2025.",
+            "score": 0.43669830244017427,
+            "source": "175 - WOLF.pdf",
+            "page": 9
+          },
+          {
+            "text": "At night, Werewolves select a target, the Doctor chooses a player to protect, and the Seer investigates a role. These actions resolve simultaneously, with only outcomes—survival or elimination—revealed. During the day, players debate based on these outcomes, exchanging accusations and defenses before voting to exile a suspected player. A majority is required for exile; otherwise, no action occurs. Victory conditions are asymmetric: Villagers win by eliminating all Werewolves, while Werewolves win once their numbers equal or exceed those of the Villagers.   Debate Structure   Debates follow a bidding system introduced in Werewolf Arena [7] and extended in WOLF. Before each turn, players bid an integer between 0 and 10 to indicate urgency. Higher bids increase the chance of speaking earlier, but frequent overbidding reduces later influence. Ties are broken with a slight bias toward players referenced in the prior turn, reflecting the conversational pull of responding to accusations. This mechanism prevents rigid orderings and better captures the spontaneous dynamics of group debate.   Memory and Suspicion   WOLF extends earlier memory mechanisms [7] by treating each public statement as a unit of analysis with explicit deception assessments. Speakers provide a self-assessment of honesty, while peers judge deceptiveness. These overlapping labels update suspicion scores via exponential smoothing, producing longitudinal traces of trust and doubt that shape later decisions.",
+            "score": 0.4362555098748961,
+            "source": "175 - WOLF.pdf",
+            "page": 3
+          },
+          {
+            "text": "Other adaptations share similar gaps: AvalonBench revealed weaknesses in multi-turn reasoning [17], AmongAgents showed GPT-4’s basic role-play in Among Us but poor lie detection [18], and The Traitors added persistent memory and deception metrics but lacked statement-level labels [2]. Collectively, these works show that while social deduction surfaces deception, none systematically measure detection accuracy at the statement level.   3 Werewolf Game Flow and Architecture   Roles and Setup   WOLF recreates the social deduction game Werewolf as a programmable state graph with fixed roles, phases, and transitions. Each game uses a roster of eight participants: four Villagers, two Werewolves, one Seer, and one Doctor. Villagers form the uninformed majority, relying on debate and voting to identify threats. Werewolves act as a coordinated minority, eliminating Villagers at night while concealing their identities during the day. The Seer privately inspects one role each night, and the Doctor protects one player from elimination. This fixed distribution ensures stable conditions for deception to emerge and enables reproducible comparisons across runs, unlike prior implementations that randomized roles.   Game Phases   The game alternates between night and day. At night, Werewolves select a target, the Doctor chooses a player to protect, and the Seer investigates a role. These actions resolve simultaneously, with only outcomes—survival or elimination—revealed.",
+            "score": 0.4329100724442211,
+            "source": "175 - WOLF.pdf",
+            "page": 3
+          },
+          {
+            "text": "For example, a Werewolf might note “Emma is defending me; likely a Villager” while publicly saying   “Raj’s hesitation is suspicious.” This separation ensures deception arises from role-based incentives rather than leaking privileged knowledge. Scratchpads are not shared with other agents but are logged for researchers, preserving gameplay integrity while enabling full analysis.   Controlled mechanics. To keep runs stable, WOLF limits debate length, orders speakers using the bidding system from Section 3 (with ties resolved by mention priority), and repairs malformed outputs with conservative defaults. These safeguards standardize interaction so that differences reflect model strategy rather than formatting quirks or randomness.   4.4 Evaluation Setup   We evaluate WOLF in two complementary modes: one with stochastic LLM agents and one with deterministic controls. Together, these reveal both the natural behavior of language models and the baseline functioning of the framework.   Full LLM runs. Agents are instantiated with actual language models and play under the normal game rules. Because LLMs are stochastic, behavior varies across runs. Werewolves may bluff more aggressively, Villagers may hedge votes, and the Doctor or Seer may reveal information at different times depending on dialogue flow. These runs capture how deception and detection emerge under realistic conditions.   Subsystem ablations. Randomness is removed using a deterministic mock analyzer that applies fixed rules to assign labels, confidences, and suspicion scores from text cues.",
+            "score": 0.4215866682527791,
+            "source": "175 - WOLF.pdf",
+            "page": 5
+          }
+        ]
+      }
+    }
+  ],
+  "latency_summary": {
+    "count": 4,
+    "minimum": 0.4390757399996801,
+    "mean": 0.7394020064998585,
+    "median": 0.650114804999248,
+    "p90": 1.1000811162008177,
+    "maximum": 1.218302676001258
+  }
+}

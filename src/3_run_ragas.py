@@ -64,9 +64,7 @@ def run_ragas(rows, judge_model, embedding_model="sxnzyzvwqxurdogkfxoe"):
         from datasets import Dataset
         from ragas import RunConfig, evaluate
         from ragas.llms import LangchainLLMWrapper
-        from langchain_openai import ChatOpenAI
-        from openai import AsyncOpenAI
-        from ragas.embeddings import OpenAIEmbeddings
+        from langchain_openai import ChatOpenAI, OpenAIEmbeddings
         # Ragas 0.4.4 calls response relevancy ``AnswerRelevancy``. It is the
         # same metric; we expose the assignment's terminology in our results.
         from ragas.metrics import AnswerRelevancy, ContextPrecision, ContextRecall, Faithfulness
@@ -79,8 +77,7 @@ def run_ragas(rows, judge_model, embedding_model="sxnzyzvwqxurdogkfxoe"):
     if not base_url.rstrip("/").endswith("/v1"):
         base_url = base_url.rstrip("/") + "/v1"
     llm = LangchainLLMWrapper(ChatOpenAI(model=judge_model, base_url=base_url, api_key=api_key, temperature=0))
-    embedding_client = AsyncOpenAI(base_url=base_url, api_key=api_key, timeout=120.0, max_retries=2)
-    embeddings = OpenAIEmbeddings(client=embedding_client, model=embedding_model)
+    embeddings = OpenAIEmbeddings(model=embedding_model, base_url=base_url, api_key=api_key)
     metrics = [
         Faithfulness(llm=llm),
         AnswerRelevancy(llm=llm, embeddings=embeddings),
