@@ -137,14 +137,14 @@ Use `factoid`, `comparison`, `multi_hop`, `unanswerable`, or `out_of_domain` for
 `question_type`. For unanswerable or out-of-domain questions, use
 `expected_answerable: false` and `reference_answer: null`. Generated Ragas
 questions are classified into these types, and their source PDF is attributed
-from the supporting reference context when available. The `difficulty` field
-is not part of the test set schema.
+from the supporting reference context when available. Entries without source
+ document or reference answer may be removed by hand.
 
 Validate the reviewed file:
 
 ```bash
 python src/1_generate_testset.py \
-  --input data/testset.json \
+  --input data/ragas_candidates.json \
   --output data/testset.json
 ```
 

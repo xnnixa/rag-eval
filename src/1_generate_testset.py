@@ -459,7 +459,7 @@ def main():
     if args.chunk_chars < 1:
         parser.error("--chunk-chars must be at least 1")
 
-    if args.sheet_url:
+    if not args.input and args.sheet_url:
         articles = parse_sheet_csv(fetch_sheet(args.sheet_url))
         if args.category:
             articles = [a for a in articles if a["category"] in set(args.category)]
