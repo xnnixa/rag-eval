@@ -1,0 +1,50 @@
+[
+  {
+    "title": "What Should We Engineer in Prompts? Training Humans in Requirement-Driven LLM Use",
+    "url": "https://doi.org/10.1145/3731756",
+    "category": "Prompt Engineering/Context Engineering",
+    "error": "download failed: HTTP Error 403: Forbidden"
+  },
+  {
+    "title": "We need a new ethics for a world of AI agents",
+    "url": "https://www.nature.com/articles/d41586-025-02454-5",
+    "category": "Ethics",
+    "error": "No PDF found at the article URL or its landing-page links"
+  },
+  {
+    "title": "Answering Developer Questions with Annotated Agent-Discovered Program Traces",
+    "url": "https://dl.acm.org/doi/10.1145/3746059.3747652",
+    "category": "Applications: Software Development",
+    "error": "download failed: HTTP Error 403: Forbidden"
+  },
+  {
+    "title": "AI bots are flooding researchers with requests for money and time",
+    "url": "https://www.nature.com/articles/d41586-026-03005-2",
+    "category": "Challenges: Other",
+    "error": "No PDF found at the article URL or its landing-page links"
+  },
+  {
+    "title": "Towards Mutual Theory of Mind in Human-AI Interaction: How Language Reflects What Students Perceive About a Virtual Teaching Assistant",
+    "url": "https://dl.acm.org/doi/10.1145/3411764.3445645",
+    "category": "(Design for) Human-AI Interaction",
+    "error": "download failed: HTTP Error 403: Forbidden"
+  },
+  {
+    "title": "The potential existential threat of large language models to online survey research",
+    "url": "https://www.pnas.org/doi/10.1073/pnas.2518075122",
+    "category": "Applications: Survey Research",
+    "error": "download failed: HTTP Error 403: Forbidden"
+  },
+  {
+    "title": "A qualitative shift in AI capabilities: A “bitter lesson” for human-AI interaction research?",
+    "url": "https://www.sciencedirect.com/science/article/pii/S2949882126000046",
+    "category": "Fundamentals",
+    "error": "download failed: HTTP Error 403: Forbidden"
+  },
+  {
+    "title": "RedAgent: An Autonomous Agent for Context-aware Red Teaming of LLM Jailbreaks",
+    "url": "https://ieeexplore.ieee.org/abstract/document/11397286",
+    "category": "Applications: Security",
+    "error": "No PDF found at the article URL or its landing-page links"
+  }
+]

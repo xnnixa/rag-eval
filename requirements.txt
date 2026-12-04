@@ -1,0 +1,7 @@
+python-dotenv
+datasets
+ragas
+langchain-openai
+pandas
+pymupdf
+rapidfuzz
