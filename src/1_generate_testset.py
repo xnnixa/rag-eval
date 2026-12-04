@@ -22,7 +22,7 @@ load_dotenv()
 QUESTION_TYPES = {"factoid", "comparison", "multi_hop", "unanswerable", "out_of_domain"}
 DEFAULT_SHEET_URL = os.getenv("SHEET_URL")
 
-# Used only when no --input or --sheet-url is supplied.
+# Used only when no --input and no SHEET_URL/--sheet-url are supplied.
 SEED_RECORDS = [
     {"id": "q001", "question": "What is WOLF?", "question_type": "factoid", "source_document": "175 - WOLF.pdf", "reference_answer": "WOLF is a multi-agent social deduction benchmark for evaluating deception production and detection in large language models.", "expected_answerable": True, "tags": ["factoid"]},
     {"id": "q002", "question": "What game is WOLF based on?", "question_type": "factoid", "source_document": "175 - WOLF.pdf", "reference_answer": "WOLF is based on the social deduction game Werewolf.", "expected_answerable": True, "tags": ["factoid"]},
@@ -298,18 +298,24 @@ def generate_candidates(pdf_paths, size, judge_model, max_workers=2, chunk_chars
     base_url = os.getenv("LEHMUS_API_URL") or os.getenv("LEHMUS_URL")
     api_key = os.getenv("LEHMUS_API_KEY") or os.getenv("LEHMUS_KEY")
     embedding_model = os.getenv("LEHMUS_EMBEDDING_MODEL", "sxnzyzvwqxurdogkfxoe")
+    try:
+        llm_max_tokens = int(os.getenv("LEHMUS_MAX_TOKENS", "4096"))
+    except ValueError as error:
+        raise RuntimeError("LEHMUS_MAX_TOKENS must be an integer") from error
+    if llm_max_tokens < 1:
+        raise RuntimeError("LEHMUS_MAX_TOKENS must be at least 1")
     if not base_url or not api_key:
         raise RuntimeError("Set LEHMUS_URL and LEHMUS_KEY (or their API aliases).")
     if not base_url.rstrip("/").endswith("/v1"):
         base_url = base_url.rstrip("/") + "/v1"
-    client = OpenAI(base_url=base_url, api_key=api_key, timeout=120.0, max_retries=2)
+    client = OpenAI(base_url=base_url, api_key=api_key, timeout=600.0, max_retries=2)
     embedding_client = AsyncOpenAI(
         base_url=base_url,
         api_key=api_key,
         timeout=120.0,
         max_retries=2,
     )
-    llm = llm_factory(judge_model, client=client)
+    llm = llm_factory(judge_model, client=client, max_tokens=llm_max_tokens)
     embeddings = OpenAIEmbeddings(client=embedding_client, model=embedding_model)
     personas = [
         Persona(name="AI Engineer", role_description="An engineer who builds and evaluates AI systems."),
@@ -429,7 +435,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", help="Existing JSON question file to validate")
     parser.add_argument("--output", default="data/testset.json")
-    parser.add_argument("--sheet-url", help="Google Sheets edit or CSV-export URL")
+    parser.add_argument(
+        "--sheet-url",
+        default=DEFAULT_SHEET_URL,
+        help="Google Sheets edit or CSV-export URL (defaults to SHEET_URL from .env)",
+    )
     parser.add_argument("--documents-dir", default="data/source_pdfs")
     parser.add_argument("--keep-pdfs", action="store_true", help="Keep downloaded PDFs instead of using a temporary directory")
     parser.add_argument("--testset-size", type=int, default=150, help="Ragas candidate count")

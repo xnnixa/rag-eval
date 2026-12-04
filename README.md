@@ -51,10 +51,16 @@ ENDPOINT_URL=your_literatureexplorer_url
 ENDPOINT_KEY=your_literatureexplorer_key
 LEHMUS_URL=your_lehmus_url
 LEHMUS_KEY=your_lehmus_key
+LEHMUS_MAX_TOKENS=4096
 SHEET_URL=your_docs_url
 ```
 
 The assignment variable names are also accepted: `SYSTEM_API_BASE_URL`, `SYSTEM_API_KEY`, `LEHMUS_API_URL`, and `LEHMUS_API_KEY`.
+The generator loads `SHEET_URL` from this `.env` file by default. You can pass
+`--sheet-url` to override it for a single run.
+`LEHMUS_MAX_TOKENS` controls the maximum structured-response length for the
+Lehmus judge; 4096 is the default and can be increased if responses are
+truncated.
 
 ## 3. Generate Ragas candidate questions
 
@@ -67,7 +73,6 @@ categories manually. The selection is reproducible with `--seed`.
 
 ```bash
 python src/1_generate_testset.py \
-  --sheet-url SHEET_URL \
   --max-articles 5 \
   --testset-size 10 \
   --output data/ragas_candidates.json
@@ -81,7 +86,6 @@ available articles, all articles are processed. This may take up to 30-60 minute
 
 ```bash
 python src/1_generate_testset.py \
-  --sheet-url SHEET_URL \
   --max-articles 30 \
   --testset-size 100 \
   --output data/ragas_candidates.json
@@ -219,7 +223,6 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 
 python src/1_generate_testset.py \
-  --sheet-url 'https://docs.google.com/spreadsheets/d/1D5OBPuy1aj7od7OCEr76brFXTEWnvQQrU2Ylq8nagcY/edit?gid=0#gid=0' \
   --max-articles 30 \
   --testset-size 60 \
   --output data/ragas_candidates.json
