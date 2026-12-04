@@ -203,19 +203,6 @@ python src/4_system_tests.py \
 
 These tests cover valid requests, empty input, long input, out-of-domain behavior, errors, and latency.
 
-## 8. Analyze the results
-
-Use these files for the report:
-
-```text
-data/testset.json
-data/raw_responses.jsonl
-data/ragas_results.json
-data/system_test_results.json
-```
-
-Analyze overall scores and scores by question type. Inspect concrete examples of hallucinations, unsupported answers, irrelevant retrieval, difficult questions, out-of-domain behavior, failures, and slow requests. Explain the metric choices, test-set construction, limitations, findings, verdict, and prioritized recommendations.
-
 ## Complete workflow
 
 ```bash
